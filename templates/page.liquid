@@ -1,0 +1,10 @@
+<div class="page-template">
+  <div class="container">
+    <p class="eyebrow fade-up">{{ page.metafields.custom.eyebrow | default: 'Information' }}</p>
+    <span class="divider-gold fade-up" style="transition-delay:0.05s;"></span>
+    <h1 class="fade-up" style="transition-delay:0.1s;">{{ page.title }}</h1>
+    <div class="rte fade-up" style="transition-delay:0.15s;">
+      {{ page.content }}
+    </div>
+  </div>
+</div>

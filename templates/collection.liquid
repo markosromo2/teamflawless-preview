@@ -1,0 +1,67 @@
+<div class="collection-hero">
+  <div class="collection-hero-bg">
+    {%- if collection.image -%}
+      <img src="{{ collection.image | image_url: width: 1800 }}"
+           alt="{{ collection.title | escape }}"
+           loading="eager">
+    {%- endif -%}
+  </div>
+  <div class="collection-hero-content">
+    <div class="container">
+      <p class="eyebrow">Shop</p>
+      <h1>{{ collection.title }}</h1>
+    </div>
+  </div>
+</div>
+
+<div class="collection-page">
+  <div class="container">
+
+    {%- paginate collection.products by 12 -%}
+
+      <div class="collection-toolbar">
+        <p class="collection-count">{{ collection.products_count }} products</p>
+        <div class="collection-sort">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select" name="sort_by">
+            <option value="manual" {% if collection.sort_by == 'manual' %}selected{% endif %}>Featured</option>
+            <option value="best-selling" {% if collection.sort_by == 'best-selling' %}selected{% endif %}>Best Selling</option>
+            <option value="price-ascending" {% if collection.sort_by == 'price-ascending' %}selected{% endif %}>Price: Low to High</option>
+            <option value="price-descending" {% if collection.sort_by == 'price-descending' %}selected{% endif %}>Price: High to Low</option>
+            <option value="created-descending" {% if collection.sort_by == 'created-descending' %}selected{% endif %}>Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid">
+        {%- for product in collection.products -%}
+          {%- render 'product-card', product: product -%}
+        {%- else -%}
+          <p class="text-muted">No products found in this collection.</p>
+        {%- endfor -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <div style="text-align:center;margin-top:3rem;display:flex;gap:0.5rem;justify-content:center;align-items:center;">
+          {%- if paginate.previous -%}
+            <a href="{{ paginate.previous.url }}" class="btn btn-outline">← Prev</a>
+          {%- endif -%}
+          <span style="font-size:0.8rem;color:var(--text-muted);">{{ paginate.current_page }} / {{ paginate.pages }}</span>
+          {%- if paginate.next -%}
+            <a href="{{ paginate.next.url }}" class="btn btn-outline">Next →</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    {%- endpaginate -%}
+
+  </div>
+</div>
+
+<script>
+  document.querySelector('#sort-select')?.addEventListener('change', (e) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('sort_by', e.target.value);
+    window.location.href = url.toString();
+  });
+</script>

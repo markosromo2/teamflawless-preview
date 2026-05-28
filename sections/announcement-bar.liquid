@@ -1,0 +1,43 @@
+<div class="announcement-bar">
+  <p>
+    {%- if section.settings.text != blank -%}
+      {{ section.settings.text }}
+      {%- if section.settings.link != blank -%}
+        &nbsp;
+        <a href="{{ section.settings.link }}">{{ section.settings.link_text | default: 'Shop Now' }}</a>
+      {%- endif -%}
+    {%- else -%}
+      ✦ Complimentary consultations for all bridal bookings &nbsp;·&nbsp; Book your appointment today
+    {%- endif -%}
+  </p>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement text",
+      "default": "✦ Complimentary consultations for all bridal bookings · Book your appointment today"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link URL"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text",
+      "default": "Shop Now"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar"
+    }
+  ]
+}
+{% endschema %}

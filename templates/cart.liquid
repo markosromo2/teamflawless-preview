@@ -1,0 +1,73 @@
+<div class="cart-page">
+  <div class="container">
+    <p class="eyebrow">Your Bag</p>
+    <h1>Shopping Cart</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <div style="text-align:center;padding:4rem 0;">
+        <p class="text-muted body-large" style="margin-bottom:2rem;">Your bag is empty.</p>
+        <a href="/collections/all" class="btn btn-gold">Continue Shopping</a>
+      </div>
+    {%- else -%}
+      {%- form 'cart', cart -%}
+        <div class="cart-page-layout">
+          <!-- Items -->
+          <div class="cart-page-items">
+            {%- for item in cart.items -%}
+              <div class="cart-page-item">
+                <img src="{{ item.image | image_url: width: 300 }}"
+                     alt="{{ item.title | escape }}"
+                     loading="lazy"
+                     width="150" height="200">
+                <div>
+                  <p style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem;">{{ item.product.type }}</p>
+                  <a href="{{ item.url }}" style="font-family:var(--font-serif);font-size:1.1rem;color:var(--text);">{{ item.product.title }}</a>
+                  {%- unless item.variant.title == 'Default Title' -%}
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.2rem;">{{ item.variant.title }}</p>
+                  {%- endunless -%}
+
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1rem;">
+                    <div class="cart-item-qty" style="border:1px solid var(--border);display:inline-flex;align-items:center;gap:0.8rem;padding:0.3rem 0.8rem;">
+                      <button type="button" class="qty-minus" style="color:var(--text-muted);font-size:1.1rem;">−</button>
+                      <span style="font-size:0.82rem;min-width:1.2rem;text-align:center;">{{ item.quantity }}</span>
+                      <button type="button" class="qty-plus" style="color:var(--text-muted);font-size:1.1rem;">+</button>
+                    </div>
+                    <span style="font-size:0.95rem;font-weight:500;">{{ item.line_price | money }}</span>
+                  </div>
+
+                  <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0"
+                     style="display:inline-block;margin-top:0.8rem;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);text-decoration:underline;">
+                    Remove
+                  </a>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          <!-- Summary -->
+          <div class="cart-summary-box">
+            <h3>Order Summary</h3>
+            <div class="cart-summary-row">
+              <span>Subtotal ({{ cart.item_count }} items)</span>
+              <span>{{ cart.total_price | money }}</span>
+            </div>
+            <div class="cart-summary-row">
+              <span>Shipping</span>
+              <span>Calculated at checkout</span>
+            </div>
+            <div class="cart-summary-total">
+              <span>Total</span>
+              <span class="total-price">{{ cart.total_price | money }}</span>
+            </div>
+            <button type="submit" name="checkout" class="cart-checkout-btn" style="margin-top:1.5rem;">
+              Proceed to Checkout
+            </button>
+            <a href="/collections/all" class="cart-continue" style="display:block;text-align:center;margin-top:0.8rem;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);">
+              Continue Shopping
+            </a>
+          </div>
+        </div>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</div>

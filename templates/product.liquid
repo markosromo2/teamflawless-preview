@@ -1,0 +1,110 @@
+{%- assign product = product -%}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<div class="product-page">
+  <div class="container">
+    <div class="product-layout">
+
+      <!-- Gallery -->
+      <div class="product-gallery">
+        <div class="product-main-image">
+          <img id="product-main-img"
+               src="{{ product.featured_image | image_url: width: 1200 }}"
+               alt="{{ product.featured_image.alt | default: product.title | escape }}"
+               width="{{ product.featured_image.width }}"
+               height="{{ product.featured_image.height }}"
+               loading="eager">
+        </div>
+        {%- if product.images.size > 1 -%}
+          <div class="product-thumbnails">
+            {%- for image in product.images limit: 5 -%}
+              <div class="product-thumb {% if forloop.first %}active{% endif %}">
+                <img src="{{ image | image_url: width: 300 }}"
+                     alt="{{ image.alt | default: product.title | escape }}"
+                     loading="lazy"
+                     width="{{ image.width }}"
+                     height="{{ image.height }}">
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Info -->
+      <div class="product-info">
+        {%- if product.type != blank -%}
+          <p class="eyebrow">{{ product.type }}</p>
+        {%- endif -%}
+
+        <h1>{{ product.title }}</h1>
+
+        <div class="product-price">
+          <span class="current">{{ current_variant.price | money }}</span>
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <span class="compare">{{ current_variant.compare_at_price | money }}</span>
+          {%- endif -%}
+        </div>
+
+        {%- form 'product', product, id: 'product-form' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          <!-- Variant options -->
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <div class="product-options">
+                <label>{{ option.name }}</label>
+                <div class="variant-buttons">
+                  {%- for value in option.values -%}
+                    <button type="button" class="variant-btn {% if option.selected_value == value %}active{% endif %}"
+                            data-option-index="{{ forloop.parentloop.index0 }}"
+                            data-value="{{ value | escape }}">
+                      {{ value }}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <!-- Qty + Add -->
+          <div class="product-qty-row">
+            <div class="product-qty">
+              <button type="button" class="qty-minus" aria-label="Decrease">−</button>
+              <input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
+              <button type="button" class="qty-plus" aria-label="Increase">+</button>
+            </div>
+            <button type="submit" class="product-add-btn"
+              {%- unless current_variant.available %} disabled{%- endunless -%}>
+              {%- if current_variant.available -%}Add to Bag{%- else -%}Sold Out{%- endif -%}
+            </button>
+            <button type="button" class="product-wishlist-btn" aria-label="Save to wishlist">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
+
+        {%- endform -%}
+
+        <!-- Description -->
+        {%- if product.description != blank -%}
+          <div class="product-description">
+            <div class="rte">{{ product.description }}</div>
+          </div>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Variant selection
+  document.querySelectorAll('.variant-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const optionIndex = btn.dataset.optionIndex;
+      document.querySelectorAll(`.variant-btn[data-option-index="${optionIndex}"]`).forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>

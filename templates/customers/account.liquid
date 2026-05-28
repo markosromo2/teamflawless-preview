@@ -1,0 +1,34 @@
+<div class="page-template">
+  <div class="container">
+    <p class="eyebrow">My Account</p>
+    <span class="divider-gold"></span>
+    <h1 style="margin-bottom:0.5rem;">Hello, {{ customer.first_name }}</h1>
+    <a href="/account/logout" style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);text-decoration:underline;display:inline-block;margin-bottom:3rem;">Sign out</a>
+
+    <h2 style="font-size:1.3rem;margin-bottom:1.5rem;">Order History</h2>
+    {%- if customer.orders.size == 0 -%}
+      <p style="color:var(--text-muted);margin-bottom:2rem;">You haven't placed any orders yet.</p>
+      <a href="/collections/all" class="btn btn-gold">Start Shopping</a>
+    {%- else -%}
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        {%- for order in customer.orders -%}
+          <div style="background:var(--surface);padding:1.5rem;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:1rem;align-items:center;">
+            <div>
+              <p style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.2rem;">Order</p>
+              <p style="font-size:0.9rem;">{{ order.name }}</p>
+            </div>
+            <div>
+              <p style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.2rem;">Date</p>
+              <p style="font-size:0.85rem;">{{ order.created_at | date: "%B %d, %Y" }}</p>
+            </div>
+            <div>
+              <p style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.2rem;">Total</p>
+              <p style="font-size:0.85rem;">{{ order.total_price | money }}</p>
+            </div>
+            <a href="{{ order.customer_url }}" class="btn btn-outline" style="font-size:0.65rem;padding:0.5rem 1rem;">View</a>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

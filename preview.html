@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Flawless — Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/theme.css">
+  <style>
+    /* Fallback blocks for sections with no image yet */
+    .img-block {
+      width: 100%; height: 100%;
+      position: absolute; inset: 0;
+    }
+    .img-block img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== ANNOUNCEMENT BAR ===== -->
+<div class="announcement-bar" id="announcement-bar">
+  <p>✦ Complimentary consultations for all bridal bookings &nbsp;·&nbsp; Book your appointment today</p>
+</div>
+<div class="announcement-spacer" id="announcement-spacer"></div>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header scrolled" id="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <nav class="header-nav">
+        <a href="#">Services</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Shop</a>
+      </nav>
+      <a href="#" class="header-logo">
+        <div class="logo-wordmark">Team Flawless</div>
+        <div class="logo-tagline">Luxury Beauty Artists</div>
+      </a>
+      <div class="header-actions">
+        <a href="#" style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;color:var(--text-muted);">About</a>
+        <a href="#" style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;color:var(--text-muted);">Book</a>
+        <a href="#" aria-label="Account">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+        </a>
+        <a href="#" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button data-cart-toggle aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" style="display:inline-flex;">3</span>
+        </button>
+        <button class="mobile-menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MOBILE NAV ===== -->
+<nav class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-header">
+    <a href="#" class="header-logo"><div class="logo-wordmark">Team Flawless</div></a>
+    <button class="mobile-nav-close">✕</button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="#">Services</a>
+    <a href="#">Portfolio</a>
+    <a href="#">Shop</a>
+    <a href="#">About</a>
+    <a href="#">Book</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer-header">
+    <h3>Your Bag <span class="cart-count" style="display:inline-flex;">3</span></h3>
+    <button class="cart-close">✕</button>
+  </div>
+  <div class="cart-drawer-items">
+    <div class="cart-item">
+      <div style="aspect-ratio:3/4;background:var(--surface-2);width:5rem;flex-shrink:0;"></div>
+      <div>
+        <p class="cart-item-title">Exclusive Airbrush Foundation</p>
+        <p class="cart-item-variant">Shade: N30 · Medium</p>
+        <div class="cart-item-row">
+          <div class="cart-item-qty">
+            <button class="qty-minus">−</button>
+            <span data-qty>1</span>
+            <button class="qty-plus">+</button>
+          </div>
+          <span class="cart-item-price">$69.50</span>
+        </div>
+      </div>
+    </div>
+    <div class="cart-item">
+      <div style="aspect-ratio:3/4;background:var(--surface-2);width:5rem;flex-shrink:0;"></div>
+      <div>
+        <p class="cart-item-title">Pro Brush Set — 12pc</p>
+        <p class="cart-item-variant">Full Set</p>
+        <div class="cart-item-row">
+          <div class="cart-item-qty">
+            <button class="qty-minus">−</button>
+            <span data-qty>1</span>
+            <button class="qty-plus">+</button>
+          </div>
+          <span class="cart-item-price">$89.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cart-drawer-footer">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span class="subtotal-amount">$158.50</span>
+    </div>
+    <a href="#" class="cart-checkout-btn">Proceed to Checkout</a>
+    <a href="#" class="cart-continue">View Full Cart</a>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-media">
+    <img src="assets/hero.jpg" alt="Hero" style="width:100%;height:100%;object-fit:cover;object-position:center top;">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-text">
+        <p class="eyebrow fade-up visible">Premier Beauty Studio</p>
+        <h1 class="fade-up visible" style="transition-delay:0.1s;">
+          Flawless, <em>Every Time</em>
+        </h1>
+        <p class="fade-up visible" style="transition-delay:0.2s;">
+          Award-winning makeup artists dedicated to making you look and feel extraordinary for your most important moments.
+        </p>
+        <div class="hero-ctas fade-up visible" style="transition-delay:0.3s;">
+          <a href="#shop" class="btn btn-gold">Shop the Collection</a>
+          <a href="#services" class="btn btn-outline-dark">Book a Service</a>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Luxury Beauty</span>
+    <span class="marquee-item">Bridal Artistry</span>
+    <span class="marquee-item">Hair Styling</span>
+    <span class="marquee-item">Artist Training</span>
+    <span class="marquee-item">Airbrush Makeup</span>
+    <span class="marquee-item">Indian Bridal</span>
+    <span class="marquee-item">On-Location Service</span>
+    <span class="marquee-item">Pro Beauty Shop</span>
+    <span class="marquee-item">Luxury Beauty</span>
+    <span class="marquee-item">Bridal Artistry</span>
+    <span class="marquee-item">Hair Styling</span>
+    <span class="marquee-item">Artist Training</span>
+    <span class="marquee-item">Airbrush Makeup</span>
+    <span class="marquee-item">Indian Bridal</span>
+    <span class="marquee-item">On-Location Service</span>
+    <span class="marquee-item">Pro Beauty Shop</span>
+  </div>
+</div>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header center fade-up visible">
+      <p class="eyebrow">What We Do</p>
+      <span class="divider-gold" style="margin-inline:auto;"></span>
+      <h2>Our Services</h2>
+    </div>
+    <div class="services-grid">
+      <article class="service-card fade-up visible">
+        <img src="assets/service-bridal.jpg" alt="Bridal Makeup" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <p class="eyebrow">Bridal</p>
+          <h3>Bridal Makeup</h3>
+          <p>Bespoke makeup artistry tailored to your vision, skin tone, and personal style for your wedding day.</p>
+          <span class="service-card-link">Learn More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </article>
+      <article class="service-card fade-up visible" style="transition-delay:0.08s;">
+        <img src="assets/service-hair.jpg" alt="Hair Styling" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <p class="eyebrow">Hair</p>
+          <h3>Hair Styling</h3>
+          <p>From sleek and sophisticated to romantic and undone — hair that photographs beautifully.</p>
+          <span class="service-card-link">Learn More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </article>
+      <article class="service-card fade-up visible" style="transition-delay:0.16s;">
+        <img src="assets/service-indian.jpg" alt="Indian Bridal" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <p class="eyebrow">Cultural</p>
+          <h3>Indian Bridal</h3>
+          <p>Specializing in traditional and fusion bridal looks celebrating every heritage and tradition.</p>
+          <span class="service-card-link">Learn More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </article>
+      <article class="service-card fade-up visible" style="transition-delay:0.24s;">
+        <img src="assets/service-training.jpg" alt="Artist Training" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <p class="eyebrow">Education</p>
+          <h3>Artist Training</h3>
+          <p>Elevate your craft with hands-on masterclasses led by our senior artists.</p>
+          <span class="service-card-link">Learn More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED PRODUCTS ===== -->
+<section class="featured-products" id="shop">
+  <div class="container">
+    <div class="section-header fade-up visible" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <p class="eyebrow">The Collection</p>
+        <span class="divider-gold"></span>
+        <h2>Featured Products</h2>
+      </div>
+      <a href="#" class="btn btn-ghost">View All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+    <div class="products-grid">
+      <!-- Product 1 -->
+      <div class="product-card fade-up visible">
+        <div class="product-card-image-wrap">
+          <img src="assets/product-1.jpg" alt="Foundation" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+          <span class="product-card-badge">New</span>
+          <div class="product-card-actions">
+            <button class="product-card-action-btn">♡</button>
+            <button class="product-card-action-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <p class="product-card-category">Foundation</p>
+          <h3 class="product-card-title">Exclusive Airbrush Ultra HD Foundation</h3>
+          <div class="product-card-price">
+            <span class="price">$69.50</span>
+            <span class="price-compare">$85.00</span>
+          </div>
+          <button class="product-card-add">Add to Bag</button>
+        </div>
+      </div>
+      <!-- Product 2 -->
+      <div class="product-card fade-up visible" style="transition-delay:0.08s;">
+        <div class="product-card-image-wrap">
+          <img src="assets/product-2.jpg" alt="Palette" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+          <div class="product-card-actions">
+            <button class="product-card-action-btn">♡</button>
+            <button class="product-card-action-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <p class="product-card-category">Eyes</p>
+          <h3 class="product-card-title">6 Well Light Contour Palette</h3>
+          <div class="product-card-price">
+            <span class="price">$69.30</span>
+          </div>
+          <button class="product-card-add">Add to Bag</button>
+        </div>
+      </div>
+      <!-- Product 3 -->
+      <div class="product-card fade-up visible" style="transition-delay:0.16s;">
+        <div class="product-card-image-wrap">
+          <img src="assets/product-3.jpg" alt="Brushes" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+          <span class="product-card-badge">Sale</span>
+          <div class="product-card-actions">
+            <button class="product-card-action-btn">♡</button>
+            <button class="product-card-action-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <p class="product-card-category">Tools</p>
+          <h3 class="product-card-title">Pro Brush Set — 12 Piece Collection</h3>
+          <div class="product-card-price">
+            <span class="price">$89.00</span>
+            <span class="price-compare">$120.00</span>
+          </div>
+          <button class="product-card-add">Add to Bag</button>
+        </div>
+      </div>
+      <!-- Product 4 -->
+      <div class="product-card fade-up visible" style="transition-delay:0.24s;">
+        <div class="product-card-image-wrap">
+          <img src="assets/product-4.jpg" alt="Lashes" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+          <div class="product-card-actions">
+            <button class="product-card-action-btn">♡</button>
+            <button class="product-card-action-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <p class="product-card-category">Lashes</p>
+          <h3 class="product-card-title">Signature Lash Collection</h3>
+          <div class="product-card-price">
+            <span class="price">$18.00</span>
+          </div>
+          <button class="product-card-add">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+    <div class="products-footer fade-up visible" style="margin-top:2.5rem;">
+      <a href="#" class="btn btn-outline">Shop All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about-story">
+  <div class="about-inner">
+    <div class="about-media fade-up visible">
+      <img src="assets/about.jpg" alt="Team Flawless" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+      <div class="about-media-accent">
+        <div class="stat">10+</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+    </div>
+    <div class="about-content fade-up visible" style="transition-delay:0.15s;">
+      <p class="eyebrow">Our Story</p>
+      <span class="divider-gold"></span>
+      <h2>Beauty Is Our Craft, Artistry Is Our Passion</h2>
+      <p>Team Flawless is a collective of award-winning makeup and hair artists. We believe that beauty is deeply personal — it should reflect who you are and make you feel extraordinary.</p>
+      <p>Whether you're walking down the aisle, stepping in front of the camera, or simply celebrating a special occasion, our artists craft looks tailored precisely to you.</p>
+      <div class="about-credentials">
+        <div class="credential">
+          <div class="credential-icon">✦</div>
+          <div class="credential-text">
+            <strong>Certified Artists</strong>
+            All artists are professionally trained and certified in makeup and hair artistry.
+          </div>
+        </div>
+        <div class="credential">
+          <div class="credential-icon">✦</div>
+          <div class="credential-text">
+            <strong>All Skin Tones</strong>
+            Experts in diverse skin tones, textures, and multicultural bridal traditions.
+          </div>
+        </div>
+        <div class="credential">
+          <div class="credential-icon">✦</div>
+          <div class="credential-text">
+            <strong>On-Location Service</strong>
+            We come to you — hotel rooms, homes, or venues of your choice.
+          </div>
+        </div>
+      </div>
+      <a href="#" class="btn btn-gold">Meet the Team</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header center fade-up visible">
+      <p class="eyebrow">Client Love</p>
+      <span class="divider-gold" style="margin-inline:auto;"></span>
+      <h2>What Our Clients Say</h2>
+    </div>
+    <div class="testimonials-slider fade-up visible" style="transition-delay:0.1s;">
+      <div class="testimonials-track">
+        <article class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote class="testimonial-quote">"I felt absolutely radiant on my wedding day. Every detail was perfect and the team made the whole process so calming and enjoyable."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:var(--font-serif);font-size:1.2rem;">S</div>
+            <div>
+              <div class="testimonial-name">Sarah M.</div>
+              <div class="testimonial-occasion">Bridal Client</div>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote class="testimonial-quote">"They captured exactly the look I envisioned — natural, glowing, and effortless. I've never felt more beautiful in my life."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:var(--font-serif);font-size:1.2rem;">J</div>
+            <div>
+              <div class="testimonial-name">Jordan K.</div>
+              <div class="testimonial-occasion">Editorial Client</div>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote class="testimonial-quote">"The most professional and talented artists I've ever worked with. My Indian bridal look was absolutely breathtaking."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:var(--font-serif);font-size:1.2rem;">P</div>
+            <div>
+              <div class="testimonial-name">Priya A.</div>
+              <div class="testimonial-occasion">Indian Bridal</div>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote class="testimonial-quote">"Book them — immediately. The hair and makeup were flawless from ceremony to last dance. So many compliments all night."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:var(--font-serif);font-size:1.2rem;">M</div>
+            <div>
+              <div class="testimonial-name">Maya T.</div>
+              <div class="testimonial-occasion">Bridal Client</div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="testimonials-nav">
+        <button class="testimonials-prev">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="testimonials-next">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOOKBOOK ===== -->
+<section class="lookbook">
+  <div class="container">
+    <div class="section-header center fade-up visible">
+      <p class="eyebrow">Portfolio</p>
+      <span class="divider-gold" style="margin-inline:auto;"></span>
+      <h2>The Lookbook</h2>
+    </div>
+    <div class="lookbook-grid fade-up visible" style="transition-delay:0.1s;">
+      <div class="lookbook-item">
+        <img src="assets/lookbook-1.jpg" alt="Look 01" style="width:100%;height:100%;object-fit:cover;">
+        <div class="lookbook-item-overlay"><span>View Look</span></div>
+      </div>
+      <div class="lookbook-item">
+        <img src="assets/lookbook-2.jpg" alt="Look 02" style="width:100%;height:100%;object-fit:cover;">
+        <div class="lookbook-item-overlay"><span>View Look</span></div>
+      </div>
+      <div class="lookbook-item">
+        <img src="assets/lookbook-3.jpg" alt="Look 03" style="width:100%;height:100%;object-fit:cover;">
+        <div class="lookbook-item-overlay"><span>View Look</span></div>
+      </div>
+      <div class="lookbook-item">
+        <img src="assets/lookbook-4.jpg" alt="Look 04" style="width:100%;height:100%;object-fit:cover;">
+        <div class="lookbook-item-overlay"><span>View Look</span></div>
+      </div>
+      <div class="lookbook-item">
+        <img src="assets/lookbook-5.jpg" alt="Look 05" style="width:100%;height:100%;object-fit:cover;">
+        <div class="lookbook-item-overlay"><span>View Look</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="#" class="btn btn-outline fade-up visible">View Full Portfolio</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter">
+  <div class="container">
+    <p class="eyebrow fade-up visible">Join the Inner Circle</p>
+    <span class="divider-gold fade-up visible" style="margin-inline:auto;transition-delay:0.05s;"></span>
+    <h2 class="fade-up visible" style="transition-delay:0.1s;">Stay Beautifully Informed</h2>
+    <p class="fade-up visible" style="transition-delay:0.15s;">Be the first to know about new collections, exclusive offers, beauty tips, and behind-the-scenes from our artists.</p>
+    <form class="newsletter-form fade-up visible" style="transition-delay:0.2s;" onsubmit="this.querySelector('button').textContent='Thank you ✦';this.querySelector('button').disabled=true;return false;">
+      <input type="email" placeholder="Your email address" required autocomplete="email">
+      <button type="submit" class="btn btn-gold">Subscribe</button>
+    </form>
+    <p class="newsletter-privacy fade-up visible" style="transition-delay:0.25s;">No spam, ever. Unsubscribe at any time.</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-wordmark">Team Flawless</div>
+        <div class="logo-tagline">Luxury Beauty Artists</div>
+        <p>Award-winning makeup and hair artists dedicated to making you feel extraordinary for every milestone.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.1" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#">Bridal Makeup</a></li>
+          <li><a href="#">Hair Styling</a></li>
+          <li><a href="#">Indian Bridal</a></li>
+          <li><a href="#">Artist Training</a></li>
+          <li><a href="#">Airbrush Makeup</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#">All Products</a></li>
+          <li><a href="#">Makeup</a></li>
+          <li><a href="#">Skin Care</a></li>
+          <li><a href="#">Brushes & Tools</a></li>
+          <li><a href="#">Gift Sets</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Information</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Book an Artist</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Team Flawless. All rights reserved. &nbsp;·&nbsp; <a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a></p>
+      <div class="footer-payments">
+        <span class="payment-icon">Visa</span>
+        <span class="payment-icon">MC</span>
+        <span class="payment-icon">Amex</span>
+        <span class="payment-icon">PayPal</span>
+        <span class="payment-icon">Apple Pay</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/theme.js"></script>
+</body>
+</html>

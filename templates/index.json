@@ -1,0 +1,192 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "eyebrow": "Premier Beauty Studio",
+        "heading": "Flawless, <em>Every Time</em>",
+        "subheading": "Award-winning makeup artists dedicated to making you look and feel extraordinary for your most important moments.",
+        "cta_primary_label": "Shop the Collection",
+        "cta_primary_url": "/collections/all",
+        "cta_secondary_label": "Book a Service",
+        "cta_secondary_url": "/pages/booking"
+      }
+    },
+    "marquee": {
+      "type": "marquee-ticker",
+      "settings": {}
+    },
+    "services": {
+      "type": "services-grid",
+      "blocks": {
+        "bridal": {
+          "type": "service",
+          "settings": {
+            "category": "Bridal",
+            "title": "Bridal Makeup",
+            "description": "Bespoke makeup artistry tailored to your vision, skin tone, and personal style for your wedding day.",
+            "link": "/pages/services",
+            "link_label": "Learn More"
+          }
+        },
+        "hair": {
+          "type": "service",
+          "settings": {
+            "category": "Hair",
+            "title": "Hair Styling",
+            "description": "From sleek and sophisticated to romantic and undone — hair that photographs beautifully.",
+            "link": "/pages/services",
+            "link_label": "Learn More"
+          }
+        },
+        "indian": {
+          "type": "service",
+          "settings": {
+            "category": "Cultural",
+            "title": "Indian Bridal",
+            "description": "Specializing in traditional and fusion bridal looks celebrating every heritage.",
+            "link": "/pages/services",
+            "link_label": "Learn More"
+          }
+        },
+        "training": {
+          "type": "service",
+          "settings": {
+            "category": "Education",
+            "title": "Artist Training",
+            "description": "Elevate your craft with hands-on masterclasses led by our senior artists.",
+            "link": "/pages/services",
+            "link_label": "Learn More"
+          }
+        }
+      },
+      "blocks_order": ["bridal", "hair", "indian", "training"],
+      "settings": {
+        "eyebrow": "What We Do",
+        "heading": "Our Services"
+      }
+    },
+    "featured_products": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "The Collection",
+        "heading": "Featured Products",
+        "products_count": 4,
+        "cta_label": "Shop All Products",
+        "cta_url": "/collections/all"
+      }
+    },
+    "about": {
+      "type": "about-story",
+      "blocks": {
+        "para1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "Team Flawless is a collective of award-winning makeup and hair artists. We believe that beauty is deeply personal — it should reflect who you are and make you feel extraordinary."
+          }
+        },
+        "para2": {
+          "type": "paragraph",
+          "settings": {
+            "text": "Whether you're walking down the aisle, stepping in front of the camera, or simply celebrating, our artists craft looks tailored precisely to you."
+          }
+        },
+        "cred1": {
+          "type": "credential",
+          "settings": {
+            "icon": "✦",
+            "title": "Certified Artists",
+            "description": "All artists are professionally trained and certified in makeup and hair artistry."
+          }
+        },
+        "cred2": {
+          "type": "credential",
+          "settings": {
+            "icon": "✦",
+            "title": "All Skin Tones",
+            "description": "Experts in diverse skin tones, textures, and multicultural bridal traditions."
+          }
+        },
+        "cred3": {
+          "type": "credential",
+          "settings": {
+            "icon": "✦",
+            "title": "On-Location Service",
+            "description": "We come to you — hotel rooms, homes, or venues of your choice."
+          }
+        }
+      },
+      "blocks_order": ["para1", "para2", "cred1", "cred2", "cred3"],
+      "settings": {
+        "eyebrow": "Our Story",
+        "heading": "Beauty Is Our Craft, Artistry Is Our Passion",
+        "stat_number": "10+",
+        "stat_label": "Years of Excellence",
+        "cta_label": "Meet the Team",
+        "cta_url": "/pages/about"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I felt absolutely radiant on my wedding day. Every detail was perfect and the team made the whole process so calming and enjoyable.",
+            "name": "Sarah M.",
+            "occasion": "Bridal Client"
+          }
+        },
+        "t2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "They captured exactly the look I envisioned — natural, glowing, and effortless. I've never felt more beautiful.",
+            "name": "Jordan K.",
+            "occasion": "Editorial Client"
+          }
+        },
+        "t3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The most professional and talented artists I've ever worked with. My Indian bridal look was absolutely stunning.",
+            "name": "Priya A.",
+            "occasion": "Indian Bridal"
+          }
+        }
+      },
+      "blocks_order": ["t1", "t2", "t3"],
+      "settings": {
+        "eyebrow": "Client Love",
+        "heading": "What Our Clients Say"
+      }
+    },
+    "lookbook": {
+      "type": "lookbook-gallery",
+      "settings": {
+        "eyebrow": "Portfolio",
+        "heading": "The Lookbook",
+        "cta_label": "View Full Portfolio",
+        "cta_url": "/pages/portfolio"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Join the Inner Circle",
+        "heading": "Stay Beautifully Informed",
+        "subheading": "Be the first to know about new collections, exclusive offers, beauty tips, and behind-the-scenes from our artists.",
+        "button_label": "Subscribe"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "services",
+    "featured_products",
+    "about",
+    "testimonials",
+    "lookbook",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,163 @@
+<section class="services">
+  <div class="container">
+    <div class="section-header center fade-up">
+      <p class="eyebrow">{{ section.settings.eyebrow | default: 'What We Do' }}</p>
+      <span class="divider-gold" style="margin-inline:auto;"></span>
+      <h2>{{ section.settings.heading | default: 'Our Services' }}</h2>
+      {%- if section.settings.subheading != blank -%}
+        <p>{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="services-grid">
+      {%- for block in section.blocks -%}
+        <article class="service-card fade-up" style="transition-delay:{{ forloop.index0 | times: 0.08 }}s;" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <img class="service-card-img"
+                 src="{{ block.settings.image | image_url: width: 800 }}"
+                 alt="{{ block.settings.title | escape }}"
+                 loading="lazy"
+                 width="400" height="533">
+          {%- else -%}
+            {%- assign default_imgs = 'service-bridal.jpg,service-hair.jpg,service-indian.jpg,service-training.jpg' | split: ',' -%}
+            {%- assign di = forloop.index0 | modulo: 4 -%}
+            {%- assign default_img_name = default_imgs[di] -%}
+            <img src="{{ default_img_name | asset_url }}"
+                 alt="{{ block.settings.title | escape }}"
+                 loading="lazy"
+                 style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+          {%- endif -%}
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <p class="eyebrow">{{ block.settings.category | default: 'Service' }}</p>
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.description }}</p>
+            {%- if block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}" class="service-card-link">
+                {{ block.settings.link_label | default: 'Explore' }}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- else -%}
+        {%- assign default_services = 'Bridal Makeup,Hair Styling,Artist Training,Airbrush Makeup' | split: ',' -%}
+        {%- for service in default_services -%}
+          <article class="service-card fade-up" style="transition-delay:{{ forloop.index0 | times: 0.08 }}s;">
+            <div style="width:100%;height:100%;background:var(--surface-2);position:absolute;inset:0;"></div>
+            <div class="service-card-overlay"></div>
+            <div class="service-card-content">
+              <h3>{{ service }}</h3>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Services Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "What We Do"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Services"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Service",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category label",
+          "default": "Bridal"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Bridal Makeup"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Bespoke makeup artistry tailored to your vision, skin tone, and personal style."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text",
+          "default": "Explore"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Services Grid",
+      "blocks": [
+        {
+          "type": "service",
+          "settings": {
+            "category": "Bridal",
+            "title": "Bridal Makeup",
+            "description": "Bespoke makeup artistry tailored to your vision, skin tone, and personal style for your wedding day."
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "category": "Hair",
+            "title": "Hair Styling",
+            "description": "From sleek and sophisticated to romantic and undone — hair that photographs beautifully."
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "category": "Editorial",
+            "title": "Indian Bridal",
+            "description": "Specializing in traditional and fusion bridal looks celebrating every heritage and tradition."
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "category": "Education",
+            "title": "Artist Training",
+            "description": "Elevate your craft with hands-on masterclasses led by our senior artists."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

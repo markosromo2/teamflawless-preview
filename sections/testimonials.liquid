@@ -1,0 +1,148 @@
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header center fade-up">
+      <p class="eyebrow">{{ section.settings.eyebrow | default: 'Client Love' }}</p>
+      <span class="divider-gold" style="margin-inline:auto;"></span>
+      <h2>{{ section.settings.heading | default: 'What Our Brides Say' }}</h2>
+    </div>
+
+    <div class="testimonials-slider fade-up" style="transition-delay:0.1s;">
+      <div class="testimonials-track">
+        {%- for block in section.blocks -%}
+          <article class="testimonial-card" {{ block.shopify_attributes }}>
+            <div class="testimonial-stars">
+              {%- for i in (1..5) -%}★{%- endfor -%}
+            </div>
+            <blockquote class="testimonial-quote">
+              "{{ block.settings.quote | default: 'I felt absolutely stunning on my wedding day. The team was professional, talented, and made the whole experience so special.' }}"
+            </blockquote>
+            <div class="testimonial-author">
+              {%- if block.settings.avatar != blank -%}
+                <img class="testimonial-avatar"
+                     src="{{ block.settings.avatar | image_url: width: 120 }}"
+                     alt="{{ block.settings.name | escape }}"
+                     width="48" height="48">
+              {%- else -%}
+                <div class="testimonial-avatar" style="background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:var(--font-serif);font-size:1.2rem;">
+                  {{ block.settings.name | slice: 0 | upcase }}
+                </div>
+              {%- endif -%}
+              <div>
+                <div class="testimonial-name">{{ block.settings.name | default: 'Happy Client' }}</div>
+                <div class="testimonial-occasion">{{ block.settings.occasion | default: 'Bridal' }}</div>
+              </div>
+            </div>
+          </article>
+        {%- else -%}
+          {%- assign defaults = 'Sarah M.|Jordan K.|Priya A.' | split: '|' -%}
+          {%- assign quotes = "I felt absolutely radiant. The team brought my vision to life perfectly.|They captured exactly the vibe I wanted — natural, glowing, effortless.|The most professional and talented artists I've ever worked with." | split: '|' -%}
+          {%- for name in defaults -%}
+            <article class="testimonial-card">
+              <div class="testimonial-stars">★★★★★</div>
+              <blockquote class="testimonial-quote">"{{ quotes[forloop.index0] }}"</blockquote>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar" style="background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:var(--font-serif);font-size:1.2rem;">
+                  {{ name | slice: 0 | upcase }}
+                </div>
+                <div>
+                  <div class="testimonial-name">{{ name }}</div>
+                  <div class="testimonial-occasion">Bridal Client</div>
+                </div>
+              </div>
+            </article>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="testimonials-nav">
+        <button class="testimonials-prev" aria-label="Previous testimonial">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="testimonials-next" aria-label="Next testimonial">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Client Love"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What Our Brides Say"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Happy Client"
+        },
+        {
+          "type": "text",
+          "id": "occasion",
+          "label": "Occasion/type",
+          "default": "Bridal Client"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I felt absolutely radiant on my wedding day. Every detail was perfect and the team made the whole process so calming and enjoyable.",
+            "name": "Sarah M.",
+            "occasion": "Bridal Client"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "They captured exactly the look I envisioned — natural, glowing, and effortless. I've never felt more beautiful.",
+            "name": "Jordan K.",
+            "occasion": "Editorial Client"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The most professional and talented artists I've ever worked with. My Indian bridal look was absolutely stunning.",
+            "name": "Priya A.",
+            "occasion": "Indian Bridal"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

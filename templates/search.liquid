@@ -1,0 +1,39 @@
+<div class="page-template">
+  <div class="container">
+    <p class="eyebrow">Search</p>
+    <span class="divider-gold"></span>
+    <h1 style="margin-bottom:2rem;">
+      {%- if search.performed -%}
+        Results for "{{ search.terms }}"
+      {%- else -%}
+        Search
+      {%- endif -%}
+    </h1>
+
+    {%- form 'search' -%}
+      <div style="display:flex;max-width:560px;margin-bottom:3rem;">
+        <input type="search"
+               name="q"
+               value="{{ search.terms | escape }}"
+               placeholder="Search products, services..."
+               style="flex:1;background:var(--surface);border:1px solid var(--border);border-right:none;color:var(--text);padding:0 1.5rem;font-size:0.9rem;outline:none;height:3rem;">
+        <button type="submit" class="btn btn-gold" style="height:3rem;padding:0 1.5rem;">Search</button>
+      </div>
+    {%- endform -%}
+
+    {%- if search.performed -%}
+      {%- if search.results_count == 0 -%}
+        <p style="color:var(--text-muted);">No results found for "{{ search.terms }}".</p>
+      {%- else -%}
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:2rem;">{{ search.results_count }} results</p>
+        <div class="products-grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {%- render 'product-card', product: item -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>

@@ -1,0 +1,70 @@
+{%- comment -%}
+  Renders a product card.
+  Usage: {% render 'product-card', product: product %}
+{%- endcomment -%}
+
+<div class="product-card fade-up">
+  <div class="product-card-image-wrap">
+    <a href="{{ product.url }}">
+      {%- if product.featured_image != blank -%}
+        <img src="{{ product.featured_image | image_url: width: 600 }}"
+             srcset="{{ product.featured_image | image_url: width: 400 }} 400w,
+                     {{ product.featured_image | image_url: width: 600 }} 600w"
+             sizes="(max-width: 768px) 50vw, 25vw"
+             alt="{{ product.featured_image.alt | default: product.title | escape }}"
+             loading="lazy"
+             width="{{ product.featured_image.width }}"
+             height="{{ product.featured_image.height }}">
+      {%- else -%}
+        <div style="width:100%;height:100%;background:var(--surface-2);position:absolute;inset:0;"></div>
+      {%- endif -%}
+    </a>
+
+    {%- if product.compare_at_price > product.price -%}
+      <span class="product-card-badge">Sale</span>
+    {%- elsif product.tags contains 'new' -%}
+      <span class="product-card-badge">New</span>
+    {%- endif -%}
+
+    <div class="product-card-actions">
+      <button class="product-card-action-btn" aria-label="Add to wishlist">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </button>
+      <a href="{{ product.url }}" class="product-card-action-btn" aria-label="Quick view">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="product-card-info">
+    {%- if product.type != blank -%}
+      <p class="product-card-category">{{ product.type }}</p>
+    {%- elsif product.collections.first != blank -%}
+      <p class="product-card-category">{{ product.collections.first.title }}</p>
+    {%- endif -%}
+
+    <a href="{{ product.url }}">
+      <h3 class="product-card-title">{{ product.title }}</h3>
+    </a>
+
+    <div class="product-card-price">
+      <span class="price">{{ product.price | money }}</span>
+      {%- if product.compare_at_price > product.price -%}
+        <span class="price-compare">{{ product.compare_at_price | money }}</span>
+      {%- endif -%}
+    </div>
+
+    {%- form 'product', product, id: 'product-form-{{ product.id }}' -%}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="product-card-add"
+        {%- unless product.available %} disabled aria-label="Sold out"{%- endunless -%}>
+        {%- if product.available -%}Add to Bag{%- else -%}Sold Out{%- endif -%}
+      </button>
+    {%- endform -%}
+  </div>
+</div>

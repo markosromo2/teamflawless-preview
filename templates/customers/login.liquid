@@ -1,0 +1,25 @@
+<div class="page-template" style="max-width:480px;margin-inline:auto;">
+  <div class="container">
+    <p class="eyebrow">Welcome Back</p>
+    <span class="divider-gold"></span>
+    <h1 style="margin-bottom:2rem;">Sign In</h1>
+
+    {%- form 'customer_login' -%}
+      {%- if form.errors -%}
+        <p style="color:#e05c5c;font-size:0.85rem;margin-bottom:1rem;">{{ form.errors | default_errors }}</p>
+      {%- endif -%}
+      <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:1.5rem;">
+        <input type="email" name="customer[email]" placeholder="Email address" required autocomplete="email"
+               style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:0.9rem 1.2rem;font-size:0.9rem;outline:none;width:100%;">
+        <input type="password" name="customer[password]" placeholder="Password" required autocomplete="current-password"
+               style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:0.9rem 1.2rem;font-size:0.9rem;outline:none;width:100%;">
+      </div>
+      <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;">Sign In</button>
+    {%- endform -%}
+
+    <div style="display:flex;justify-content:space-between;margin-top:1.5rem;font-size:0.8rem;">
+      <a href="/account/register" style="color:var(--gold);">Create account</a>
+      <a href="/account/recover" style="color:var(--text-muted);">Forgot password?</a>
+    </div>
+  </div>
+</div>

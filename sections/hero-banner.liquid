@@ -1,0 +1,126 @@
+<section class="hero">
+  <div class="hero-media">
+    {%- if section.settings.video != blank -%}
+      <video autoplay muted loop playsinline>
+        <source src="{{ section.settings.video }}" type="video/mp4">
+      </video>
+    {%- elsif section.settings.image != blank -%}
+      <img src="{{ section.settings.image | image_url: width: 2400 }}"
+           srcset="{{ section.settings.image | image_url: width: 768 }} 768w,
+                   {{ section.settings.image | image_url: width: 1440 }} 1440w,
+                   {{ section.settings.image | image_url: width: 2400 }} 2400w"
+           sizes="100vw"
+           alt="{{ section.settings.image.alt | default: shop.name }}"
+           loading="eager"
+           fetchpriority="high">
+    {%- else -%}
+      <img src="{{ 'hero.jpg' | asset_url }}"
+           alt="{{ shop.name }}"
+           loading="eager"
+           fetchpriority="high"
+           style="width:100%;height:100%;object-fit:cover;object-position:center top;">
+    {%- endif -%}
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-text">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="eyebrow fade-up">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+
+        <h1 class="fade-up" style="transition-delay:0.1s;">
+          {{ section.settings.heading | default: 'Flawless, <em>Every Time</em>' }}
+        </h1>
+
+        {%- if section.settings.subheading != blank -%}
+          <p class="fade-up" style="transition-delay:0.2s;">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+
+        <div class="hero-ctas fade-up" style="transition-delay:0.3s;">
+          {%- if section.settings.cta_primary_label != blank -%}
+            <a href="{{ section.settings.cta_primary_url | default: '/collections/all' }}" class="btn btn-gold">
+              {{ section.settings.cta_primary_label }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.cta_secondary_label != blank -%}
+            <a href="{{ section.settings.cta_secondary_url | default: '/pages/services' }}" class="btn btn-outline-dark">
+              {{ section.settings.cta_secondary_label }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "video",
+      "label": "Background video URL (.mp4)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Premier Beauty Studio"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading (use <em> for italic gold text)",
+      "default": "Flawless, <em>Every Time</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Award-winning makeup artists dedicated to making you look and feel extraordinary for your most important moments."
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Primary button label",
+      "default": "Shop the Collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_url",
+      "label": "Primary button URL"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Secondary button label",
+      "default": "Book a Service"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_url",
+      "label": "Secondary button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

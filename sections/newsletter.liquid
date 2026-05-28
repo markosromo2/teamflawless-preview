@@ -1,0 +1,76 @@
+<section class="newsletter">
+  <div class="container">
+    <p class="eyebrow fade-up">{{ section.settings.eyebrow | default: 'Join the Inner Circle' }}</p>
+    <span class="divider-gold fade-up" style="margin-inline:auto;transition-delay:0.05s;"></span>
+    <h2 class="fade-up" style="transition-delay:0.1s;">{{ section.settings.heading | default: 'Stay Beautifully Informed' }}</h2>
+    <p class="fade-up" style="transition-delay:0.15s;">{{ section.settings.subheading | default: 'Be the first to know about new collections, exclusive offers, beauty tips, and behind-the-scenes from our artists.' }}</p>
+
+    {%- form 'customer' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="newsletter-form fade-up" style="transition-delay:0.2s;">
+        <input type="email"
+               name="contact[email]"
+               placeholder="{{ section.settings.placeholder | default: 'Your email address' }}"
+               required
+               autocomplete="email"
+               aria-label="Email address">
+        <button type="submit" class="btn btn-gold">
+          {{ section.settings.button_label | default: 'Subscribe' }}
+        </button>
+      </div>
+      {%- if form.posted_successfully? -%}
+        <p class="newsletter-privacy" style="color:var(--gold);">✦ You're on the list. Welcome to the inner circle.</p>
+      {%- else -%}
+        <p class="newsletter-privacy fade-up" style="transition-delay:0.25s;">{{ section.settings.privacy_note | default: 'No spam, ever. Unsubscribe at any time.' }}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Join the Inner Circle"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Stay Beautifully Informed"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input placeholder",
+      "default": "Your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "privacy_note",
+      "label": "Privacy note",
+      "default": "No spam, ever. Unsubscribe at any time."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}
